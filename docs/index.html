@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melody metrics explorer</title>
+<meta name="claude:search" content="An interactive appendix table comparing objective melody metrics for three deep-learning models (VAE, GAN, VQ-GAN) across three training seeds and real melodies. Readers scroll sideways with arrow buttons or keys, filter by model and metric group, and switch between per-seed values and model means. The best value in each row is highlighted. Also known as a results table, metrics explorer or supplementary appendix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mut:light-dark(#5a6270,#9aa3b2);--line:light-dark(#e4e7ec,#262c36);--soft:light-dark(#f5f7fa,#161b23);
+--real:light-dark(#b07d00,#ffb400);--vae:light-dark(#0a5cff,#5c95ff);--gan:light-dark(#d81f19,#ff5a52);--vq:light-dark(#00874c,#2fc27e);--hl:light-dark(#fff1c7,#3a2f0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 48px}
+h1{font-weight:800;font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:0 0 10px}
+p{margin:0 0 12px;max-width:70ch}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--vae);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.line{height:10px;display:flex;border-radius:5px;overflow:hidden;margin:0 0 22px;max-width:420px}
+.line i{flex:1}
+.kick{color:var(--mut);font-size:15px;margin-bottom:6px}
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 24px}
+.fig{flex:1 1 200px;border-left:6px solid;padding:6px 0 6px 14px}
+.fig b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.fig span{color:var(--mut);font-size:14px}
+</style>
+<div class="line"><i style="background:var(--real)"></i><i style="background:var(--vae)"></i><i style="background:var(--gan)"></i><i style="background:var(--vq)"></i></div>
+<div class="kick">Appendix B · interactive version of Table B.1</div>
+<h1>The VQ-GAN comes closest to real melodies overall; the VAE matches rhythm and the GAN matches pitch distribution</h1>
+<p>Every objective metric for real validation melodies and the nine trained runs (three seeds each of the VAE, GAN and VQ-GAN). Each run was scored on 1,000 generated melodies against the same 1,000 test melodies.</p>
+<div class="figs">
+  <div class="fig" style="border-color:var(--vq)"><b>0.958</b><span>VQ-GAN mean overlapping area (best of the models; real melodies 0.987)</span></div>
+  <div class="fig" style="border-color:var(--gan)"><b>0.456</b><span>GAN pitch MSE × 1000 (lowest of the models)</span></div>
+  <div class="fig" style="border-color:var(--vae)"><b>10.74</b><span>VAE notes per melody (real melodies 10.79)</span></div>
+</div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 14px}
+.bar .lab{font-size:14px;color:var(--mut);margin-right:-8px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--c,var(--ink));background:var(--soft)}
+.chip .dot{width:12px;height:12px;border-radius:6px;background:var(--c,var(--ink))}
+.chip[aria-pressed=false]{opacity:.55}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.seg button{min-height:40px;padding:0 14px;border:0;background:none;color:var(--ink);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<div class="bar" id="models"><span class="lab">Show</span></div>
+<div class="bar">
+  <span class="lab">Group</span>
+  <select id="group" aria-label="Metric group"></select>
+  <span class="seg" role="group" aria-label="Columns"><button id="bySeed" aria-pressed="true">Each seed</button><button id="byModel" aria-pressed="false">Model means</button></span>
+</div>
+
+<style>
+.wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.nav{width:44px;height:96px;align-self:start;position:sticky;top:40vh;border:2px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);display:grid;place-items:center;padding:0}
+.nav svg{width:20px;height:20px}
+.nav:disabled{opacity:.3;cursor:default}
+.scroll{overflow-x:auto;scroll-behavior:smooth;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:15px}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;background:var(--bg);font-weight:800;border-bottom:3px solid var(--c,var(--line))}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--bg);text-align:left;z-index:1;border-right:1px solid var(--line);white-space:normal;min-width:13em;max-width:17em}
+thead th:first-child{z-index:2}
+tr.g td{background:var(--soft);font-weight:800;text-align:left;position:static}
+tr.g td:first-child{position:sticky}
+td.best{background:var(--hl);font-weight:800}
+.dir{color:var(--mut);font-weight:600}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 10px}th:first-child,td:first-child{min-width:7.5em;max-width:9em}.nav{width:32px}.wrap{gap:4px}}
+</style>
+<div class="wrap">
+  <button class="nav" id="prev" aria-label="Scroll left"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="scroll" id="sc" tabindex="0" aria-label="Metrics table, scrolls sideways"><table id="t"></table></div>
+  <button class="nav" id="next" aria-label="Scroll right"><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<p class="hint">Use the arrow buttons at either side, or the left and right arrow keys to move across runs. Highlighted cells are the best model value in each row: closest to the real melodies for feature means, otherwise the highest (↑) or lowest (↓).</p>
+
+<style>
+.notes{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:15px;color:var(--mut)}
+.notes b{color:var(--ink)}
+</style>
+<div class="notes">
+  <p><b>Features</b> (Yang and Lerch, 2020): PC pitch classes used, PR pitch range, PI mean interval, NC note count, IOI mean inter-onset interval, PCH pitch-class histogram, PCTM pitch-class transition matrix, NLH note-length histogram. KLD and overlapping area compare each run's feature distribution with the test melodies.</p>
+  <p><b>Pitch MSE</b> is the mean squared difference between pitch-class distributions, × 1000, with a bootstrap 95% interval. Bootstrap resampling shifts intervals of a squared error upwards, so for the real melodies the estimate falls below its interval.</p>
+  <p><b>Reconstruction</b> does not apply to real melodies or to the GAN, which has no encoder. Source: <code>per_seed_metrics.csv</code> from the project's evaluation script.</p>
+</div>
+</main>
+
+<script>
+{
+const RUNS=[["Real","real",""],["VAE 1","vae","1"],["VAE 2","vae","2"],["VAE 3","vae","3"],["GAN 1","gan","1"],["GAN 2","gan","2"],["GAN 3","gan","3"],["VQ-GAN 1","vq","1"],["VQ-GAN 2","vq","2"],["VQ-GAN 3","vq","3"]];
+const MODELS=[["real","Real melodies"],["vae","VAE"],["gan","GAN"],["vq","VQ-GAN"]];
+// [group, label, rule, decimals, values...]  rule: real = closest to real, max, min, null
+const D=[
+["Feature means","Pitch classes (PC)","real",3,5.272,6.452,6.810,6.658,5.304,4.792,5.023,4.708,4.843,4.833],
+["Feature means","Pitch range, semitones (PR)","real",3,10.460,13.345,15.440,14.453,14.721,14.363,13.369,9.540,9.884,9.802],
+["Feature means","Pitch interval, semitones (PI)","real",3,3.254,4.283,5.032,4.659,4.738,4.587,4.576,2.928,2.929,2.874],
+["Feature means","Note count (NC)","real",3,10.787,10.366,11.002,10.839,9.432,9.270,9.974,9.345,9.583,9.609],
+["Feature means","Inter-onset interval, steps (IOI)","real",3,3.648,3.794,3.601,3.592,4.296,4.364,4.014,4.101,3.928,4.043],
+["Pitch distribution","Pitch MSE × 1000","min",3,0.026,0.551,0.659,0.596,0.463,0.569,0.336,0.647,0.684,0.808],
+["Pitch distribution","95% interval, lower",null,3,0.034,0.402,0.493,0.469,0.363,0.465,0.235,0.493,0.494,0.609],
+["Pitch distribution","95% interval, upper",null,3,0.139,0.778,0.930,0.872,0.700,0.809,0.527,0.946,1.009,1.142],
+["KLD per feature","PC","min",4,0.0016,0.0160,0.0345,0.0219,0.0078,0.0045,0.0120,0.0183,0.0228,0.0225],
+["KLD per feature","PR","min",4,0.0005,0.0205,0.0577,0.0311,0.0676,0.0649,0.0317,0.0027,0.0014,0.0019],
+["KLD per feature","PI","min",4,0.0022,0.0168,0.0578,0.0418,0.0528,0.0591,0.0569,0.0054,0.0071,0.0088],
+["KLD per feature","NC","min",4,0.0004,0.0075,0.0067,0.0048,0.0022,0.0035,0.0029,0.0050,0.0036,0.0055],
+["KLD per feature","IOI","min",4,0.0016,0.0067,0.0071,0.0051,0.0310,0.0335,0.0197,0.0125,0.0120,0.0139],
+["KLD per feature","PCH","min",4,0.0008,0.0291,0.0338,0.0271,0.0071,0.0251,0.0153,0.0198,0.0139,0.0191],
+["KLD per feature","PCTM","min",4,0.0019,0.0329,0.0464,0.0361,0.0069,0.0303,0.0123,0.0144,0.0065,0.0075],
+["KLD per feature","NLH","min",4,0.0008,0.0364,0.0412,0.0260,0.0092,0.0139,0.0136,0.0008,0.0013,0.0012],
+["KLD per feature","Mean KLD","min",4,0.0012,0.0207,0.0356,0.0243,0.0231,0.0293,0.0205,0.0099,0.0086,0.0101],
+["Overlapping area per feature","PC","max",3,0.988,0.922,0.890,0.909,0.965,0.968,0.944,0.927,0.919,0.917],
+["Overlapping area per feature","PR","max",3,0.991,0.933,0.865,0.904,0.863,0.892,0.886,0.972,0.980,0.979],
+["Overlapping area per feature","PI","max",3,0.987,0.934,0.857,0.879,0.866,0.852,0.856,0.971,0.964,0.959],
+["Overlapping area per feature","NC","max",3,0.991,0.976,0.972,0.985,0.982,0.977,0.973,0.962,0.969,0.962],
+["Overlapping area per feature","IOI","max",3,0.980,0.986,0.983,0.984,0.933,0.929,0.964,0.959,0.978,0.958],
+["Overlapping area per feature","PCH","max",3,0.989,0.908,0.905,0.920,0.967,0.917,0.937,0.919,0.932,0.920],
+["Overlapping area per feature","PCTM","max",3,0.982,0.895,0.871,0.890,0.963,0.907,0.946,0.948,0.968,0.968],
+["Overlapping area per feature","NLH","max",3,0.987,0.911,0.902,0.918,0.950,0.938,0.936,0.988,0.984,0.981],
+["Overlapping area per feature","Mean overlapping area","max",3,0.987,0.933,0.906,0.924,0.936,0.922,0.930,0.956,0.962,0.956],
+["Novelty and diversity","Exact training copies (share)","min",3,0,0,0,0,0,0,0,0.001,0.001,0.001],
+["Novelty and diversity","Bars found in training set (share)","min",3,0.228,0.063,0.052,0.052,0.089,0.058,0.065,0.136,0.113,0.140],
+["Novelty and diversity","Distance to nearest training melody, steps","max",3,8.582,9.734,10.120,10.069,8.694,9.249,9.384,8.033,8.282,8.244],
+["Novelty and diversity","Unique melodies (share)","max",3,1,1,1,1,1,0.999,1,1,1,1],
+["Novelty and diversity","Mean distance between melodies, steps","max",3,19.966,19.441,19.819,20.428,18.250,18.708,19.271,18.075,18.447,18.260],
+["Reconstruction (test set)","Token accuracy","max",3,null,0.998,0.999,0.998,null,null,null,0.852,0.848,0.848],
+["Reconstruction (test set)","Brier MSE","min",3,null,0.004,0.002,0.003,null,null,null,0.205,0.208,0.209]
+];
+const ARROW={max:" ↑",min:" ↓",real:"",null:""};
+const groups=[...new Set(D.map(r=>r[0]))];
+const st={show:{real:true,vae:true,gan:true,vq:true},group:"all",mode:"seed"};
+try{const s=JSON.parse(localStorage.getItem("mmx")||"null");if(s)Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("mmx",JSON.stringify(st))}catch(e){}};
+const col=m=>`var(--${m})`;
+const $=id=>document.getElementById(id);
+
+$("models").insertAdjacentHTML("beforeend",MODELS.map(([k,n])=>`<button class="chip" data-m="${k}" style="--c:${col(k)}" aria-pressed="${st.show[k]}"><span class="dot"></span>${n}</button>`).join(""));
+$("group").innerHTML=`<option value="all">All metrics</option>`+groups.map(g=>`<option>${g}</option>`).join("");
+$("group").value=st.group;
+
+function columns(){
+  if(st.mode==="seed")return RUNS.map((r,i)=>({name:r[0],m:r[1],idx:[i]})).filter(c=>st.show[c.m]);
+  return MODELS.map(([k,n])=>({name:k==="real"?"Real":n+" (mean)",m:k,idx:RUNS.map((r,i)=>r[1]===k?i:-1).filter(i=>i>=0)})).filter(c=>st.show[c.m]);
+}
+function val(row,idx){const v=idx.map(i=>row[4+i]).filter(x=>x!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+function render(){
+  const cols=columns();
+  let h=`<thead><tr><th>Metric</th>${cols.map(c=>`<th style="--c:${col(c.m)}">${c.name}</th>`).join("")}</tr></thead><tbody>`;
+  let last="";
+  for(const r of D){
+    if(st.group!=="all"&&r[0]!==st.group)continue;
+    if(r[0]!==last){last=r[0];h+=`<tr class="g"><td>${r[0]}</td>${cols.map(()=>"<td></td>").join("")}</tr>`}
+    const vals=cols.map(c=>val(r,c.idx));
+    const real=val(r,[0]);
+    const cand=cols.map((c,i)=>c.m==="real"||vals[i]===null?null:(r[2]==="real"?Math.abs(vals[i]-real):r[2]==="max"?-vals[i]:r[2]==="min"?vals[i]:null));
+    const ok=cand.filter(x=>x!==null);const best=ok.length>1?Math.min(...ok):null;
+    h+=`<tr><td>${r[1]}<span class="dir">${ARROW[r[2]]}</span></td>${vals.map((v,i)=>`<td class="${best!==null&&cand[i]!==null&&Math.abs(cand[i]-best)<1e-12?"best":""}">${v===null?(cols[i].m==="gan"?"n/a":"–"):v.toFixed(r[3])}</td>`).join("")}</tr>`;
+  }
+  $("t").innerHTML=h+"</tbody>";
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",st.show[b.dataset.m]));
+  $("bySeed").setAttribute("aria-pressed",st.mode==="seed");$("byModel").setAttribute("aria-pressed",st.mode==="model");
+  navState();save();
+}
+const sc=$("sc");
+function step(){const c=sc.querySelectorAll("thead th");return c.length>1?c[1].offsetWidth*2:200}
+function navState(){$("prev").disabled=sc.scrollLeft<=2;$("next").disabled=sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-2}
+$("prev").addEventListener("click",()=>sc.scrollBy({left:-step()}));
+$("next").addEventListener("click",()=>sc.scrollBy({left:step()}));
+sc.addEventListener("scroll",navState,{passive:true});
+document.addEventListener("keydown",e=>{if(e.target.closest("select"))return;if(e.key==="ArrowRight"){sc.scrollBy({left:step()});e.preventDefault()}if(e.key==="ArrowLeft"){sc.scrollBy({left:-step()});e.preventDefault()}});
+const ro=new ResizeObserver(navState);ro.observe(sc);
+$("models").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.show[b.dataset.m]=!st.show[b.dataset.m];if(!Object.values(st.show).some(Boolean))st.show[b.dataset.m]=true;render()});
+$("group").addEventListener("change",e=>{st.group=e.target.value;render()});
+$("bySeed").addEventListener("click",()=>{st.mode="seed";render()});
+$("byModel").addEventListener("click",()=>{st.mode="model";render()});
+render();
+}
+</script>
+</body>
+</html>
