@@ -1,0 +1,158 @@
+LISTENING TEST ANALYSIS
+======================================================================
+Started: 34 records | rated at least one clip: 30 | completed all 20: 24
+Straight-liners (identical answer to all 80 ratings), excluded from main sample: [34, 73, 74]
+Main sample: 21 participants, 420 clip ratings (20 each; 5 per source)
+  Device: {'phone': 20, 'computer': 1} | Listening: {'speakers': 8, 'earbuds': 7, 'over-ear': 6}
+  Gold-MSI Musical Training: median 29, IQR 23-36, range 13-43
+  Flagged fast (RSI > 2.0 or listening page < 110s): [30, 62]
+  Low-variance raters (SD of clip scores < 0.25, all completers): [17, 34, 38, 40, 60, 62, 73, 74]
+  Device-speaker listeners: [19, 22, 30, 38, 40, 42, 61, 72]
+
+Internal consistency of the four statements (clip level): Cronbach alpha = 0.92
+Spearman correlations between statements:
+          pleasing  coherent  rhythm  fresh
+pleasing      1.00      0.75    0.77   0.70
+coherent      0.75      1.00    0.75   0.63
+rhythm        0.77      0.75    1.00   0.73
+fresh         0.70      0.63    0.73   1.00
+Order effect: Spearman rho(position, overall) = 0.165, p = 0.001
+
+MEANS OF PARTICIPANT MEANS (SD), main sample
+  overall   Human: 3.75 (0.69)  VAE: 3.66 (0.67)  GAN: 3.43 (0.78)  VQ-GAN: 3.74 (0.65)
+  pleasing  Human: 3.75 (0.75)  VAE: 3.68 (0.70)  GAN: 3.44 (0.81)  VQ-GAN: 3.71 (0.75)
+  coherent  Human: 3.85 (0.64)  VAE: 3.72 (0.67)  GAN: 3.47 (0.84)  VQ-GAN: 3.76 (0.68)
+  rhythm    Human: 3.68 (0.78)  VAE: 3.60 (0.75)  GAN: 3.30 (0.85)  VQ-GAN: 3.68 (0.75)
+  fresh     Human: 3.74 (0.78)  VAE: 3.65 (0.79)  GAN: 3.50 (0.89)  VQ-GAN: 3.80 (0.73)
+
+FRIEDMAN TESTS (df = 3)
+  [main, n = 21]
+    overall   chi2 =   5.12, p = 0.1630, Kendall W = 0.081
+    pleasing  chi2 =   3.74, p = 0.2912, Kendall W = 0.059
+    coherent  chi2 =   3.94, p = 0.2685, Kendall W = 0.062
+    rhythm    chi2 =   6.95, p = 0.0734, Kendall W = 0.110
+    fresh     chi2 =   3.77, p = 0.2871, Kendall W = 0.060
+  [all_completers, n = 24]
+    overall   chi2 =   5.12, p = 0.1630, Kendall W = 0.071
+    pleasing  chi2 =   3.74, p = 0.2912, Kendall W = 0.052
+    coherent  chi2 =   3.94, p = 0.2685, Kendall W = 0.055
+    rhythm    chi2 =   6.95, p = 0.0734, Kendall W = 0.097
+    fresh     chi2 =   3.77, p = 0.2871, Kendall W = 0.052
+  [no_speakers, n = 13]
+    overall   chi2 =   3.05, p = 0.3839, Kendall W = 0.078
+    pleasing  chi2 =   4.27, p = 0.2341, Kendall W = 0.109
+    coherent  chi2 =   0.93, p = 0.8188, Kendall W = 0.024
+    rhythm    chi2 =   3.92, p = 0.2704, Kendall W = 0.100
+    fresh     chi2 =   1.56, p = 0.6688, Kendall W = 0.040
+  [not_fast, n = 19]
+    overall   chi2 =   7.24, p = 0.0647, Kendall W = 0.127
+    pleasing  chi2 =   3.92, p = 0.2700, Kendall W = 0.069
+    coherent  chi2 =   5.55, p = 0.1359, Kendall W = 0.097
+    rhythm    chi2 =   6.99, p = 0.0721, Kendall W = 0.123
+    fresh     chi2 =   3.93, p = 0.2694, Kendall W = 0.069
+  [no_low_variance, n = 16]
+    overall   chi2 =   7.04, p = 0.0707, Kendall W = 0.147
+    pleasing  chi2 =   5.01, p = 0.1713, Kendall W = 0.104
+    coherent  chi2 =   6.50, p = 0.0895, Kendall W = 0.135
+    rhythm    chi2 =   6.13, p = 0.1056, Kendall W = 0.128
+    fresh     chi2 =   1.73, p = 0.6303, Kendall W = 0.036
+
+PAIRWISE WILCOXON SIGNED-RANK (Bonferroni x6), main sample; r_rb > 0 = first source rated higher
+  overall
+    Human vs VAE      diff +0.09  p_bonf = 1.0000  r_rb = +0.13
+    Human vs GAN      diff +0.33  p_bonf = 0.6172  r_rb = +0.43
+    Human vs VQ-GAN   diff +0.02  p_bonf = 1.0000  r_rb = +0.05
+    VAE vs GAN        diff +0.24  p_bonf = 0.0500  r_rb = +0.75 *
+    VAE vs VQ-GAN     diff -0.08  p_bonf = 1.0000  r_rb = +0.02
+    GAN vs VQ-GAN     diff -0.31  p_bonf = 0.0672  r_rb = -0.66
+  pleasing
+    Human vs VAE      diff +0.08  p_bonf = 1.0000  r_rb = +0.13
+    Human vs GAN      diff +0.31  p_bonf = 0.4160  r_rb = +0.49
+    Human vs VQ-GAN   diff +0.04  p_bonf = 1.0000  r_rb = +0.15
+    VAE vs GAN        diff +0.24  p_bonf = 0.1052  r_rb = +0.65
+    VAE vs VQ-GAN     diff -0.04  p_bonf = 1.0000  r_rb = +0.29
+    GAN vs VQ-GAN     diff -0.28  p_bonf = 0.4078  r_rb = -0.53
+  coherent
+    Human vs VAE      diff +0.12  p_bonf = 1.0000  r_rb = +0.27
+    Human vs GAN      diff +0.38  p_bonf = 0.4186  r_rb = +0.49
+    Human vs VQ-GAN   diff +0.09  p_bonf = 1.0000  r_rb = +0.17
+    VAE vs GAN        diff +0.26  p_bonf = 0.2768  r_rb = +0.57
+    VAE vs VQ-GAN     diff -0.04  p_bonf = 1.0000  r_rb = +0.05
+    GAN vs VQ-GAN     diff -0.30  p_bonf = 0.7393  r_rb = -0.47
+  rhythm
+    Human vs VAE      diff +0.08  p_bonf = 1.0000  r_rb = +0.15
+    Human vs GAN      diff +0.38  p_bonf = 0.5281  r_rb = +0.50
+    Human vs VQ-GAN   diff -0.00  p_bonf = 1.0000  r_rb = -0.07
+    VAE vs GAN        diff +0.30  p_bonf = 0.0160  r_rb = +0.80 *
+    VAE vs VQ-GAN     diff -0.08  p_bonf = 1.0000  r_rb = -0.03
+    GAN vs VQ-GAN     diff -0.38  p_bonf = 0.0704  r_rb = -0.82
+  fresh
+    Human vs VAE      diff +0.10  p_bonf = 1.0000  r_rb = +0.25
+    Human vs GAN      diff +0.24  p_bonf = 0.3731  r_rb = +0.53
+    Human vs VQ-GAN   diff -0.06  p_bonf = 1.0000  r_rb = -0.06
+    VAE vs GAN        diff +0.14  p_bonf = 1.0000  r_rb = +0.26
+    VAE vs VQ-GAN     diff -0.15  p_bonf = 1.0000  r_rb = -0.20
+    GAN vs VQ-GAN     diff -0.30  p_bonf = 0.0972  r_rb = -0.74
+
+KRIPPENDORFF'S ALPHA (raters x clips)
+  [main] overall   alpha = 0.067 (interval; 21 raters, 60 clips, 7.0 raters per clip)
+  [main] pleasing  alpha = 0.033 (ordinal; 21 raters, 60 clips, 7.0 raters per clip)
+  [main] coherent  alpha = 0.053 (ordinal; 21 raters, 60 clips, 7.0 raters per clip)
+  [main] rhythm    alpha = 0.053 (ordinal; 21 raters, 60 clips, 7.0 raters per clip)
+  [main] fresh     alpha = 0.031 (ordinal; 21 raters, 60 clips, 7.0 raters per clip)
+  [all_completers] overall   alpha = 0.050 (interval; 24 raters, 60 clips, 8.0 raters per clip)
+  [all_completers] pleasing  alpha = 0.027 (ordinal; 24 raters, 60 clips, 8.0 raters per clip)
+  [all_completers] coherent  alpha = 0.031 (ordinal; 24 raters, 60 clips, 8.0 raters per clip)
+  [all_completers] rhythm    alpha = 0.037 (ordinal; 24 raters, 60 clips, 8.0 raters per clip)
+  [all_completers] fresh     alpha = 0.019 (ordinal; 24 raters, 60 clips, 8.0 raters per clip)
+  [no_speakers] overall   alpha = -0.008 (interval; 13 raters, 59 clips, 4.4 raters per clip)
+  [no_speakers] pleasing  alpha = -0.018 (ordinal; 13 raters, 59 clips, 4.4 raters per clip)
+  [no_speakers] coherent  alpha = -0.068 (ordinal; 13 raters, 59 clips, 4.4 raters per clip)
+  [no_speakers] rhythm    alpha = 0.015 (ordinal; 13 raters, 59 clips, 4.4 raters per clip)
+  [no_speakers] fresh     alpha = -0.013 (ordinal; 13 raters, 59 clips, 4.4 raters per clip)
+  [not_fast] overall   alpha = 0.074 (interval; 19 raters, 60 clips, 6.3 raters per clip)
+  [not_fast] pleasing  alpha = 0.032 (ordinal; 19 raters, 60 clips, 6.3 raters per clip)
+  [not_fast] coherent  alpha = 0.068 (ordinal; 19 raters, 60 clips, 6.3 raters per clip)
+  [not_fast] rhythm    alpha = 0.060 (ordinal; 19 raters, 60 clips, 6.3 raters per clip)
+  [not_fast] fresh     alpha = 0.023 (ordinal; 19 raters, 60 clips, 6.3 raters per clip)
+  [no_low_variance] overall   alpha = 0.118 (interval; 16 raters, 60 clips, 5.3 raters per clip)
+  [no_low_variance] pleasing  alpha = 0.094 (ordinal; 16 raters, 60 clips, 5.3 raters per clip)
+  [no_low_variance] coherent  alpha = 0.113 (ordinal; 16 raters, 60 clips, 5.3 raters per clip)
+  [no_low_variance] rhythm    alpha = 0.080 (ordinal; 16 raters, 60 clips, 5.3 raters per clip)
+  [no_low_variance] fresh     alpha = 0.026 (ordinal; 16 raters, 60 clips, 5.3 raters per clip)
+
+LINEAR MIXED MODEL (all non-straight-lining participants incl. partial: 24 people, 436 clip ratings; random intercepts for participant and clip)
+  overall   VAE - Human     -0.11 [-0.38, +0.16] p = 0.421
+  overall   GAN - Human     -0.33 [-0.59, -0.06] p = 0.018
+  overall   VQ-GAN - Human  -0.03 [-0.30, +0.24] p = 0.829
+  overall   variance: participant / clip / residual: 0.265 / 0.073 / 0.472
+  pleasing  VAE - Human     -0.10 [-0.42, +0.22] p = 0.538
+  pleasing  GAN - Human     -0.30 [-0.63, +0.02] p = 0.064
+  pleasing  VQ-GAN - Human  -0.06 [-0.38, +0.26] p = 0.730
+  pleasing  variance: participant / clip / residual: 0.411 / 0.110 / 0.631
+  coherent  VAE - Human     -0.18 [-0.50, +0.14] p = 0.266
+  coherent  GAN - Human     -0.37 [-0.69, -0.05] p = 0.024
+  coherent  VQ-GAN - Human  -0.13 [-0.45, +0.19] p = 0.433
+  coherent  variance: participant / clip / residual: 0.251 / 0.101 / 0.689
+  rhythm    VAE - Human     -0.06 [-0.38, +0.25] p = 0.692
+  rhythm    GAN - Human     -0.37 [-0.69, -0.05] p = 0.022
+  rhythm    VQ-GAN - Human  +0.00 [-0.31, +0.32] p = 0.988
+  rhythm    variance: participant / clip / residual: 0.311 / 0.101 / 0.660
+  fresh     VAE - Human     -0.10 [-0.38, +0.19] p = 0.515
+  fresh     GAN - Human     -0.26 [-0.55, +0.03] p = 0.077
+  fresh     VQ-GAN - Human  +0.06 [-0.22, +0.35] p = 0.664
+  fresh     variance: participant / clip / residual: 0.384 / 0.091 / 0.489
+
+MUSICAL TRAINING (Spearman with Gold-MSI MT), main sample
+  mean rating, Human     rho = +0.41, p = 0.068
+  mean rating, VAE       rho = +0.16, p = 0.487
+  mean rating, GAN       rho = +0.05, p = 0.823
+  mean rating, VQ-GAN    rho = +0.43, p = 0.050
+  Human minus VAE        rho = +0.27, p = 0.238
+  Human minus GAN        rho = +0.34, p = 0.126
+  Human minus VQ-GAN     rho = +0.01, p = 0.979
+  Median split at MT = 29: higher-trained n = 9, lower n = 12
+    Human   higher 4.07  lower 3.52
+    VAE     higher 3.72  lower 3.62
+    GAN     higher 3.33  lower 3.50
+    VQ-GAN  higher 4.03  lower 3.52
