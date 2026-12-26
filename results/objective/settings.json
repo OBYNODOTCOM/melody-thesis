@@ -1,0 +1,8 @@
+{
+  "project": "/content/drive/MyDrive/melody_thesis",
+  "n_ref": 1000,
+  "n_gen": 1000,
+  "nn_train": 200000,
+  "recon": true,
+  "recon_n": 10000
+}
